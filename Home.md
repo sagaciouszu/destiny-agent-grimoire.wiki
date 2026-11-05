@@ -1,5 +1,3 @@
-Welcome to the **Destiny Agent Grimoire** wiki.
-
 This wiki documents setup, database usage, query commands, agent deployment, MCP integration, testing, and Windows-specific notes.
 
 ## Pages
@@ -11,7 +9,7 @@ This wiki documents setup, database usage, query commands, agent deployment, MCP
 - [MCP Server](MCP-Server.md)
 - [Agent Series](Agent-Series.md)
 - [Agent Setup](Agent-Setup.md)
-- [Windows Notes](Windows.md)
+- [Platform Notes](Platforms.md)
 - [Testing](Testing.md)
 - [Troubleshooting](Troubleshooting.md)
 - [Command Reference](Reference-Commands.md)
