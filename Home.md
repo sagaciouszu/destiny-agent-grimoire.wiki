@@ -20,4 +20,3 @@ This wiki documents setup, database usage, query commands, agent deployment, MCP
 
 The database is the runtime source of truth. Do not parse `source/` markdown at runtime.
 ```<|end|><|start|>write to=assistant<|channel|>analysis <|constrain|>xml<|message|><rfl:parameter name="path">
-C:\Users\Storey\Documents\Default Project\destiny-agent-grimoire\wiki\Getting-Started.md
