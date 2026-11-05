@@ -1,5 +1,7 @@
 ## Clone
 
+All platforms:
+
 ```bash
 git clone https://github.com/sagaciouszu/destiny-agent-grimoire.git
 cd destiny-agent-grimoire
@@ -23,11 +25,15 @@ curl.exe -fsSL https://github.com/sagaciouszu/destiny-agent-grimoire/releases/la
 
 ### Build from checkout
 
+All platforms:
+
 ```bash
 python3 db/migrate.py
 ```
 
 ## First queries
+
+All platforms:
 
 ```bash
 python3 db/query.py stats
