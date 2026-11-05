@@ -1,5 +1,3 @@
-# Home
-
 Welcome to the **Destiny Agent Grimoire** wiki.
 
 This wiki documents setup, database usage, query commands, agent deployment, MCP integration, testing, and Windows-specific notes.
