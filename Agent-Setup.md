@@ -1,22 +1,20 @@
-## Sync agents
+# Agent Setup
 
-All platforms:
+## Sync all agents
+
+OpenCode:
 
 ```bash
 bash scripts/sync-live-agents.sh
 ```
 
-### Dry run
-
-All platforms:
+Dry run first if you want to inspect the plan:
 
 ```bash
 bash scripts/sync-live-agents.sh --dry-run
 ```
 
-### OpenClaw target
-
-All platforms:
+OpenClaw:
 
 ```bash
 bash scripts/sync-live-agents.sh --openclaw
@@ -24,25 +22,36 @@ bash scripts/sync-live-agents.sh --openclaw
 
 ## Environment variables
 
-- `AGENT_REPOS_DIR`
-- `SERIES_MANIFEST`
-- `OPENCODE_AGENTS`
-- `OPENCLAW_ROOT`
-- `NO_RELOAD=1`
+| Variable | Purpose |
+|---|---|
+| `AGENT_REPOS_DIR` | parent directory containing the agent repos |
+| `SERIES_MANIFEST` | alternate registry file |
+| `OPENCODE_AGENTS` | OpenCode destination, default `~/.config/opencode/agents` |
+| `OPENCLAW_ROOT` | OpenClaw root, default `~/.openclaw` |
+| `NO_RELOAD` | set to `1` to skip reloading OpenCode after sync |
 
-## Default destination
+## Default OpenCode destination
 
 ```text
-~/.config/opencode/agents
+~/.config/opencode/agents/
 ```
 
-## Agent setup example: Eris Morn
+Each ready agent gets:
+
+- `agents/<id>.md`
+- `agents/<id>-consult.md`
+- `agents/<id>/`
+
+The primary agent file is active. Other Markdown files in the workspace are
+marked `disabled: true` so only the intended entry point loads.
+
+## Set up one agent
 
 Linux/macOS:
 
 ```bash
 cd eris-morn
-bash setup.sh /path/to/destiny-agent-grimoire --no-mcp
+bash setup.sh ../destiny-agent-grimoire --no-mcp
 ```
 
 Windows:
@@ -52,19 +61,55 @@ cd eris-morn
 bash setup.sh path\to\destiny-agent-grimoire --no-mcp
 ```
 
-If `ln -s` fails on Windows, create a junction:
+Pass a path to this archive, for example `../destiny-agent-grimoire`.
+`--no-mcp` skips the optional MCP install.
+
+## Windows links
+
+`setup.sh` links the archive in three steps, so no manual work is usually
+needed:
+
+1. `ln -s` (works on Unix and on Git Bash with native symlinks)
+2. `mklink /J` directory junction when `ln -s` is unavailable
+3. `git clone` of the archive as a last resort
+
+To link it yourself:
 
 ```bat
-mklink /J lore path\to\destiny-agent-grimoire
+mklink /J lore ..\destiny-agent-grimoire
 ```
 
-## Agent layout
+The agent expects `lore/` to resolve to this archive. If a stale copy blocks
+the link, clear it first:
 
-Each ready agent gets:
+```bat
+attrib -r -s -h lore /s /d
+rmdir /s /q lore
+```
 
-- `agents/<id>.md`
-- `agents/<id>-consult.md`
-- `agents/<id>/`
+## Verify the deployment
 
-Non-primary Markdown files are marked `disabled: true`.
-```<|end|><|start|>write to=assistant<|channel|>analysis <|constrain|>xml<|message|><rfl:parameter name="path">
+```bash
+python3 lore/db/query.py stats
+bash lore/tests/agent-layout-test.sh
+bash tests/master-audit.sh
+```
+
+Agent master audits:
+
+| Agent | Suites |
+|---|---:|
+| Drifter | 22 |
+| Eris | 17 |
+| Calus | 15 |
+| Zavala | 15 |
+| Ghost | 15 |
+
+The shared runner reads `tests/suites.json`:
+
+```bash
+bash tests/run-suites.sh
+bash tests/run-suites.sh --tier core
+```
+
+Suite additions are allowed. Removals fail the central manifest guard.
