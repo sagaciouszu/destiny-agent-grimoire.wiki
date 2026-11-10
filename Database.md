@@ -91,8 +91,9 @@ a better source.
 ## Game captions
 
 `migrate.py` loads `archive/data/captions.jsonl` (committed, curated: English
-lines, speaker attribution, activity facets, dedup verdicts, build
-`sunrise-pre-bl`) as `source_tier='game_caption'`, `lang='en'`.
+lines, speaker attribution, activity facets, dedup verdicts, one build label
+per record - currently `sunrise-pre-bl`; `build-25932352` pending extraction
+under the widened era scope) as `source_tier='game_caption'`, `lang='en'`.
 
 - **No duplicate text.** A caption line whose normalized text already exists in
   canon is not inserted again; its StringReference hash and package origin
@@ -204,7 +205,7 @@ Zero coverage is classified, not guessed. `coverage_notes` records
 
 ## Entity web
 
-The entity web is an additive layer (schema 1.6.0) that maps attested name
+The entity web is an additive layer (schema 1.7.0) that maps attested name
 variants onto named entities, then links those entities to the documents that
 mention them. It changes zero bytes of books, lore or transcripts.
 
@@ -215,9 +216,9 @@ release) are deliberately not modeled.
 
 | Object | Purpose |
 |---|---|
-| `entities` | 88 rows: canonical name, norm_key, kind, confidence, reviewed |
-| `entity_aliases` | 134 rows: attested spelling verbatim; `norm_alias` is the resolver key; `requires_ctx` gates context-sensitive phrases |
-| `entity_links` | 24196 rows: entity to document links; `kind` is transcript, book, book_entry, lore_entry, item, record or seal; `ref` is the parent slug or `table:id` |
+| `entities` | 89 rows: canonical name, norm_key, kind, confidence, reviewed |
+| `entity_aliases` | 136 rows: attested spelling verbatim; `norm_alias` is the resolver key; `requires_ctx` gates context-sensitive phrases |
+| `entity_links` | 24619 rows: entity to document links; `kind` is transcript, book, book_entry, lore_entry, item, record or seal; `ref` is the parent slug or `table:id` |
 | `entity_relations` | entity to entity links (`adjacent_to`, `related_to`); used for the Riven-Siren adjacency and the Gardener/Winnower primeval pairs |
 | `entity_build_meta` | build audit trail: build_id, source TSV hash, pre-build DB hash, wall-clock timings |
 | `v_entity_resolve` | public view: alias + norm lookup to entities |
