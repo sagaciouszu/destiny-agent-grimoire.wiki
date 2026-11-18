@@ -7,12 +7,20 @@ name, source repository, entry file, summary and consult scope.
 
 | Id | Agent | Source repository | Consult scope |
 |---|---|---|---|
-| `drifter` | The Drifter | `destiny-agent-drifter` | Gambit, the Nine, the Dark Age, his own past |
-| `eris` | Eris Morn | `destiny-agent-eris-morn` | Hive, the Moon, Savathun, the Witness, ritual lore |
-| `calus` | Emperor Calus | `destiny-agent-calus` | Calus, the Cabal, the Leviathan, Opulence |
-| `zavala` | Commander Zavala | `destiny-agent-zavala` | The Vanguard, the Last City, the coalition |
-| `ghost` | Ghost | `destiny-agent-ghost` | The Light, resurrection, the Traveler, the Guardian |
-| `mara-sov` | Mara Sov | `destiny-agent-mara-sov` | The Awoken, the Dreaming City, the Ascendant Plane, Riven |
+| Id | Agent | Source repository | Consult scope |
+|---|---|---|---|
+| `drifter` | The Drifter | `destiny-agent-drifter` | Gambit, the Nine, Dark Age history, the Drifter's own past. |
+| `eris` | Eris Morn | `destiny-agent-eris-morn` | Hive, the Moon, Savathun, the Witness, occult and ritual lore. |
+| `calus` | Emperor Calus | `destiny-agent-calus` | Calus, the Cabal, the Leviathan, the Menagerie, Opulence, the Witness and the end. |
+| `zavala` | Commander Zavala | `destiny-agent-zavala` | Zavala, the Vanguard, the Last City, the Red War, Caiatl and the coalition. |
+| `ghost` | Ghost | `destiny-agent-ghost` | Ghost, the Light, resurrection, the Traveler, the City and the Guardian. |
+| `mara-sov` | Mara Sov | `destiny-agent-mara-sov` | Mara Sov, the Awoken, the Dreaming City, the Ascendant Plane, Riven, Savathun, Xivu Arath, the Curse and the Distributary. |
+| `saint-14` | Saint-14 | `destiny-agent-saint-14` | Saint-14, the Vanguard, Twilight Gap, the Infinite Forest, Osiris, the Eliksni, the Trials, the City. |
+| `petra-venj` | Petra Venj | `destiny-agent-petra-venj` | Petra Venj, the Awoken, the Reef, the Dreaming City, Riven, the Techeuns, Crow, Mara Sov, the Blind Well, Wayfinding. |
+| `osiris` | Osiris | `destiny-agent-osiris` | Osiris, the Vex, the Infinite Forest, Mercury, Savathûn, Ikora Rey, Sagira, the Witness and the Final Shape. |
+| `ikora` | Ikora Rey | `destiny-agent-ikora` | Ikora Rey, the Hidden, the Hive, Savathûn, Osiris, the Witness and the Final Shape. |
+| `crow` | Crow | `destiny-agent-crow` | Crow, the Scorn, Fikrul, Mara Sov, the Tangled Shore, the Guardian. |
+| `sloane` | Sloane | `destiny-agent-sloane` | Sloane, Titan, the Hive, the Taken, Zavala, Saint-14. |
 
 ## Source repositories
 
@@ -27,6 +35,12 @@ By default the sync script expects the agent repos beside this archive:
   destiny-agent-zavala/
   destiny-agent-ghost/
   destiny-agent-mara-sov/
+  destiny-agent-saint-14/
+  destiny-agent-petra-venj/
+  destiny-agent-osiris/
+  destiny-agent-ikora/
+  destiny-agent-crow/
+  destiny-agent-sloane/
 ```
 
 Override the parent directory with `AGENT_REPOS_DIR`.
@@ -44,6 +58,12 @@ without deleting an existing deployment.
 - `zavala-consult`
 - `ghost-consult`
 - `mara-sov-consult`
+- `saint-14-consult`
+- `petra-venj-consult`
+- `osiris-consult`
+- `ikora-consult`
+- `crow-consult`
+- `sloane-consult`
 
 Consult agents are read-only. They answer questions in character and must verify
 quotes before using them.
