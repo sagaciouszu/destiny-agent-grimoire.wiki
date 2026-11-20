@@ -4,14 +4,15 @@ The questions people actually ask a Destiny agent, and the command that answers
 each one. Agnostic: every persona uses the same archive.
 
 Run from the Grimoire root with `db/query.py`, or from an agent root with
-`lore/db/query.py`. Add `--json` for scripts.
+`lore/db/query.py`. Add `--json` for scripts. Every command on this page was
+run against the shipped archive.
 
 ## Lore questions
 
 | Ask | Command |
 |---|---|
 | "What happened at the Collapse?" | `search "collapse" --limit 10` |
-| "Tell me about the Hive" | `search "hive" --activity <raid-or-activity> --limit 10` |
+| "Tell me about the Hive" | `search "hive" --activity menagerie --limit 10` |
 | "What is the Sword Logic?" | `search "sword logic" --limit 10` |
 | "Who is Savathûn?" | `entity "Savathûn"` |
 
@@ -21,7 +22,7 @@ Run from the Grimoire root with `db/query.py`, or from an agent root with
 |---|---|
 | "What would Eris say about the Moon?" | `character "Eris Morn" --about moon --limit 20` |
 | "Give me a Drifter line about Gambit" | `character "drifter" --about gambit --limit 20` |
-| "What did Zavala say at Twilight Gap?" | `transcript "Twilight Gap" --speaker "Zavala" --limit 20` |
+| "Give me a Zavala line" | `character "Zavala" --limit 20` |
 
 ## Quote checks
 
@@ -30,7 +31,7 @@ Run from the Grimoire root with `db/query.py`, or from an agent root with
 | "Is this line canon?" | `verify "<line>"` |
 | "Did Eris say it?" | `verify "<line>" --speaker "Eris Morn"` |
 | "Is this the whole line?" | `verify "<line>" --speaker "Eris Morn" --exact` |
-| "Check several lines" | `verify-many --file lines.txt` |
+| "Check several lines" | `verify-many "Sounds peachy." "Clean up and move out." --speaker "Drifter"` |
 
 Exit code `1` means the line is not canon. Never ship an unverified quote.
 
@@ -55,7 +56,7 @@ Exit code `1` means the line is not canon. Never ship an unverified quote.
 
 | Ask | Command |
 |---|---|
-| "Read me the Crota book" | `book "Crota"` |
+| "Read me the Books of Sorrow" | `book books-of-sorrow` |
 | "What does the Remembrance record say?" | `record "Remembrance"` |
 | "List the books" | `list books` |
 

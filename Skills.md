@@ -23,7 +23,9 @@ verified line still has to fit the character's point of view.
 ## Where it lives
 
 - Source: `skills/destiny-grimoire/SKILL.md` in the Grimoire repository.
-- Deployed agents: the same file is installed with the agent bundle.
+- Deployed agents: reachable through the `lore/` mount at
+  `lore/skills/destiny-grimoire/SKILL.md`. The agent repos do not install a
+  separate copy.
 - Canon: `db/grimoire.db` (Grimoire root) or `lore/db/grimoire.db` (agent root).
 
 ## How an agent loads it
@@ -34,9 +36,10 @@ verified line still has to fit the character's point of view.
 3. Verify before quoting: `verify "<line>" --speaker "<Name>"`.
 4. If the archive has no answer, say so. A gap is a valid result.
 
-OpenCode and other skill-aware runtimes discover the package from their skills
-directory. A runtime without skill support can simply be pointed at
-`SKILL.md` and told to follow it.
+OpenCode and other skill-aware runtimes look for skills in their own skills
+directory. To enable discovery, copy or symlink `skills/destiny-grimoire` into
+that directory. The agent repos do not do this automatically. A runtime without
+skill support can simply be pointed at `SKILL.md` and told to follow it.
 
 ## How it composes with a persona
 
